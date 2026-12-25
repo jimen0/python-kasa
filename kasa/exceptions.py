@@ -168,6 +168,14 @@ class SmartErrorCode(IntEnum):
     INVALID_NONCE = -40413
     PROTOCOL_FORMAT_ERROR = -40210
     IP_CONFLICT = -40321
+    # name from the Tapo app, returned when the motor cannot take the command,
+    # for example during a cruise or, on some models, with the lens mask on
+    MOTOR_BUSY = -64303
+    # determined from testing (C210), returned by pan/tilt cameras for a move
+    # when the motor is already at the end of its range
+    MOTOR_LOCKED_ROTOR = -64304
+    # from pytapo, not verified: the lens mask (privacy mode) blocks the command
+    LENS_MASK_ENABLED = -64324
     DIAGNOSE_TYPE_NOT_SUPPORT = -69051
     DIAGNOSE_TASK_FULL = -69052
     DIAGNOSE_TASK_BUSY = -69053
